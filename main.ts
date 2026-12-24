@@ -64,12 +64,14 @@ function longestPalindrome(buf: Buffer, start: number, end: number): number {
   return best;
 }
 
+const LF = 10; // '\n', the only line separator the spec uses
+
 /** One answer per LF-terminated line; the piece after the final LF is not a line. */
 function solve(data: Buffer): string {
   const answers: string[] = [];
   let lineStart = 0;
   for (let i = 0; i < data.length; i++) {
-    if (data[i] === 10) {
+    if (data[i] === LF) {
       answers.push(String(longestPalindrome(data, lineStart, i)));
       lineStart = i + 1;
     }
